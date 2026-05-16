@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leukemia Disease Detection Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0ea5e9, #0369a1);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* UPLOAD CARD */
+        .upload-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed #93c5fd;
+            transition: 0.3s;
+        }
+
+        .upload-card:hover {
+            border-color: #0ea5e9;
+            background: #e0f2fe;
+        }
+
+        .upload-card img {
+            width: 80px;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #0ea5e9;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        /* RESULTS */
+        .results-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            width: 48%;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #0369a1;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            opacity: .6;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">Leukemia Disease Detection Dashboard</div>
+
+<div class="container">
+
+    <form method="POST" enctype="multipart/form-data" class="upload-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4903/4903482.png">
+        <h2>Upload a Blood Cell Image</h2>
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if uploaded_image %}
+    <div class="results-grid">
+
+        <div class="card">
+            <h3>Original Image</h3>
+            <img src="{{ uploaded_image }}">
+        </div>
+
+        <div class="card">
+            <h3>Detection Result</h3>
+            <img src="{{ result_image }}">
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="footer">
+    Leukemia Detection Using YOLOv8 • AI-Powered Blood Cell Diagnosis
+</div>
+
+</body>
+</html>
